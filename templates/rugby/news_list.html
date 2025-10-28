@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}News - გარდასახვა Rugby Club{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Latest News</h1>
+        <p>Stay updated with all the latest team news and announcements</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if news_list %}
+        <div class="news-list">
+            {% for article in news_list %}
+            <article class="news-list-item">
+                {% if article.featured_image %}
+                <div class="news-list-image" style="background-image: url('{{ article.featured_image.url }}');"></div>
+                {% else %}
+                <div class="news-list-image news-image-placeholder"></div>
+                {% endif %}
+
+                <div class="news-list-content">
+                    <time class="news-date">{{ article.published_date|date:"F d, Y" }}</time>
+                    <h2 class="news-list-title">
+                        <a href="{% url 'news_detail' article.slug %}">{{ article.title }}</a>
+                    </h2>
+                    <p class="news-excerpt">{{ article.excerpt }}</p>
+                    <a href="{% url 'news_detail' article.slug %}" class="btn btn-outline btn-sm">Read Full Article</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-muted">No news articles available.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

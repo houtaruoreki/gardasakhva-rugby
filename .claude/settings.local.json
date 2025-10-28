@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:racing92.fr)",
+      "Bash(venvScriptspip.exe install -r requirements.txt)",
+      "Bash(python -m pip install:*)",
+      "Bash(python manage.py migrate:*)",
+      "Bash(python manage.py makemigrations:*)",
+      "Bash(python manage.py shell:*)",
+      "Bash(python manage.py runserver:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

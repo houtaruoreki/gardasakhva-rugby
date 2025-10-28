@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ player.full_name }} - Player Profile{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <a href="{% url 'team' %}" class="back-link">← Back to Team</a>
+        <h1>Player Profile</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="player-profile">
+            <div class="profile-header">
+                <div class="profile-photo-large">
+                    {% if player.photo %}
+                    <img src="{{ player.photo.url }}" alt="{{ player.full_name }}">
+                    {% else %}
+                    <div class="profile-photo-placeholder">
+                        <span>{{ player.first_name.0 }}{{ player.last_name.0 }}</span>
+                    </div>
+                    {% endif %}
+                    <div class="profile-number">{{ player.jersey_number }}</div>
+                </div>
+
+                <div class="profile-info">
+                    <h2>{{ player.full_name }}</h2>
+                    <p class="profile-position">{{ player.get_position_display }}</p>
+                    <p class="profile-team">{{ player.get_team_display }}</p>
+                </div>
+            </div>
+
+            <div class="profile-details-grid">
+                {% if player.date_of_birth %}
+                <div class="detail-item">
+                    <div class="detail-label">Date of Birth</div>
+                    <div class="detail-value">{{ player.date_of_birth|date:"F d, Y" }}</div>
+                </div>
+                {% endif %}
+                {% if player.height %}
+                <div class="detail-item">
+                    <div class="detail-label">Height</div>
+                    <div class="detail-value">{{ player.height }} cm</div>
+                </div>
+                {% endif %}
+                {% if player.weight %}
+                <div class="detail-item">
+                    <div class="detail-label">Weight</div>
+                    <div class="detail-value">{{ player.weight }} kg</div>
+                </div>
+                {% endif %}
+                {% if player.joined_date %}
+                <div class="detail-item">
+                    <div class="detail-label">Joined</div>
+                    <div class="detail-value">{{ player.joined_date|date:"Y" }}</div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="profile-stats">
+                <h3>Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">{{ player.matches_played }}</div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ player.tries }}</div>
+                        <div class="stat-label">Tries</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ player.conversions }}</div>
+                        <div class="stat-label">Conversions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ player.penalties }}</div>
+                        <div class="stat-label">Penalties</div>
+                    </div>
+                    <div class="stat-item stat-total">
+                        <div class="stat-value">{{ player.total_points }}</div>
+                        <div class="stat-label">Total Points</div>
+                    </div>
+                </div>
+            </div>
+
+            {% if player.bio %}
+            <div class="profile-bio">
+                <h3>Biography</h3>
+                <div class="bio-content">{{ player.bio|linebreaks }}</div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

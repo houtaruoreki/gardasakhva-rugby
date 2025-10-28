@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - გარდასახვა Rugby Club{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>Get in touch for youth enrollment, sponsorship opportunities, or general inquiries</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-layout">
+            <div class="contact-info">
+                <h2>Get In Touch</h2>
+                <p>We welcome inquiries from potential youth team members, sponsors, and rugby enthusiasts.</p>
+
+                <div class="contact-options">
+                    <div class="contact-option">
+                        <h3>Youth Team Enrollment</h3>
+                        <p>Interested in joining our youth rugby program? Fill out the form with your details and we'll get back to you.</p>
+                    </div>
+
+                    <div class="contact-option">
+                        <h3>Sponsorship Opportunities</h3>
+                        <p>Partner with us to support Georgian rugby and grow your brand alongside our team.</p>
+                    </div>
+
+                    <div class="contact-option">
+                        <h3>General Inquiries</h3>
+                        <p>Have questions about the club, matches, or anything else? We're here to help.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <form method="post" class="contact-form">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        {{ form.name.label_tag }}
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                        <div class="form-error">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.email.label_tag }}
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                        <div class="form-error">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.phone.label_tag }}
+                        {{ form.phone }}
+                        {% if form.phone.errors %}
+                        <div class="form-error">{{ form.phone.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.inquiry_type.label_tag }}
+                        {{ form.inquiry_type }}
+                        {% if form.inquiry_type.errors %}
+                        <div class="form-error">{{ form.inquiry_type.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.subject.label_tag }}
+                        {{ form.subject }}
+                        {% if form.subject.errors %}
+                        <div class="form-error">{{ form.subject.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.message.label_tag }}
+                        {{ form.message }}
+                        {% if form.message.errors %}
+                        <div class="form-error">{{ form.message.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

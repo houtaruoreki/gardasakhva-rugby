@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - გარდასახვა Rugby Club{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">გარდასახვა</h1>
+        <p class="hero-subtitle">Rugby Club</p>
+        <p class="hero-tagline">Tradition. Strength. Unity.</p>
+        <div class="hero-actions">
+            <a href="{% url 'matches' %}" class="btn btn-primary">View Fixtures</a>
+            <a href="{% url 'team' %}" class="btn btn-secondary">Our Team</a>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Matches -->
+<section class="section upcoming-matches">
+    <div class="container">
+        <div class="section-header">
+            <h2>Upcoming Matches</h2>
+            <a href="{% url 'matches' %}" class="link-view-all">View All Matches →</a>
+        </div>
+
+        {% if upcoming_matches %}
+        <div class="matches-grid">
+            {% for match in upcoming_matches %}
+            <div class="match-card">
+                <div class="match-header">
+                    <span class="match-date">{{ match.date|date:"d M Y" }}</span>
+                    <span class="match-time">{{ match.date|date:"H:i" }}</span>
+                </div>
+
+                <div class="match-teams">
+                    <div class="team home-team">
+                        <div class="team-logo-placeholder">GR</div>
+                        <span class="team-name">გარდასახვა</span>
+                    </div>
+
+                    <div class="match-vs">VS</div>
+
+                    <div class="team away-team">
+                        <div class="team-logo-placeholder">{{ match.opponent|slice:":2"|upper }}</div>
+                        <span class="team-name">{{ match.opponent }}</span>
+                    </div>
+                </div>
+
+                <div class="match-info">
+                    <span class="match-location">📍 {{ match.location }}</span>
+                    {% if match.competition %}
+                    <span class="match-competition">🏆 {{ match.competition }}</span>
+                    {% endif %}
+                </div>
+
+                <a href="{% url 'match_detail' match.id %}" class="btn btn-outline btn-sm">Match Details</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center">No upcoming matches scheduled at the moment.</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Latest News -->
+<section class="section latest-news bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Latest News</h2>
+            <a href="{% url 'news_list' %}" class="link-view-all">View All News →</a>
+        </div>
+
+        {% if latest_news %}
+        <div class="news-grid">
+            {% for article in latest_news %}
+            <article class="news-card">
+                {% if article.featured_image %}
+                <div class="news-image" style="background-image: url('{{ article.featured_image.url }}');"></div>
+                {% else %}
+                <div class="news-image news-image-placeholder"></div>
+                {% endif %}
+
+                <div class="news-content">
+                    <time class="news-date">{{ article.published_date|date:"F d, Y" }}</time>
+                    <h3 class="news-title">
+                        <a href="{% url 'news_detail' article.slug %}">{{ article.title }}</a>
+                    </h3>
+                    <p class="news-excerpt">{{ article.excerpt|truncatewords:20 }}</p>
+                    <a href="{% url 'news_detail' article.slug %}" class="link-read-more">Read More →</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center">No news articles available at the moment.</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-grid">
+            <div class="cta-card">
+                <div class="cta-icon">🏉</div>
+                <h3>Join Our Youth Team</h3>
+                <p>We're always looking for young talent to join our rugby family</p>
+                <a href="{% url 'contact' %}" class="btn btn-primary">Enroll Now</a>
+            </div>
+
+            <div class="cta-card">
+                <div class="cta-icon">🤝</div>
+                <h3>Become a Sponsor</h3>
+                <p>Support traditional Georgian rugby and grow with us</p>
+                <a href="{% url 'contact' %}" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sponsors -->
+{% if sponsors %}
+<section class="section sponsors-section bg-light">
+    <div class="container">
+        <h2 class="text-center">Our Sponsors</h2>
+        <div class="sponsors-carousel">
+            {% for sponsor in sponsors %}
+            <div class="sponsor-logo">
+                {% if sponsor.website %}
+                <a href="{{ sponsor.website }}" target="_blank" rel="noopener">
+                    <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}">
+                </a>
+                {% else %}
+                <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}">
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

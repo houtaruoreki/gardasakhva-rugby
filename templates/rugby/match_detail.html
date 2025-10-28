@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ match.opponent }} vs გარდასახვა - Match Details{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <a href="{% url 'matches' %}" class="back-link">← Back to Matches</a>
+        <h1>Match Details</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="match-detail-card">
+            <div class="match-status-badge status-{{ match.status }}">
+                {{ match.get_status_display }}
+            </div>
+
+            <div class="match-detail-header">
+                <div class="team-detail">
+                    <div class="team-logo-large">GR</div>
+                    <h2>გარდასახვა</h2>
+                    <span class="team-type">{{ match.get_team_display }}</span>
+                </div>
+
+                <div class="match-score-section">
+                    {% if match.status == 'completed' %}
+                    <div class="final-score">
+                        {% if match.is_home_match %}
+                        <span class="score">{{ match.home_score }}</span>
+                        <span class="separator">-</span>
+                        <span class="score">{{ match.away_score }}</span>
+                        {% else %}
+                        <span class="score">{{ match.away_score }}</span>
+                        <span class="separator">-</span>
+                        <span class="score">{{ match.home_score }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="match-result-label">Final Score</div>
+                    {% else %}
+                    <div class="match-vs-large">VS</div>
+                    <div class="match-datetime">
+                        {{ match.date|date:"l, F d, Y" }}<br>
+                        {{ match.date|date:"H:i" }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="team-detail">
+                    <div class="team-logo-large">{{ match.opponent|slice:":2"|upper }}</div>
+                    <h2>{{ match.opponent }}</h2>
+                </div>
+            </div>
+
+            <div class="match-info-grid">
+                <div class="info-item">
+                    <div class="info-label">Date & Time</div>
+                    <div class="info-value">{{ match.date|date:"F d, Y - H:i" }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Location</div>
+                    <div class="info-value">{{ match.location }}</div>
+                </div>
+                {% if match.competition %}
+                <div class="info-item">
+                    <div class="info-label">Competition</div>
+                    <div class="info-value">{{ match.competition }}</div>
+                </div>
+                {% endif %}
+                <div class="info-item">
+                    <div class="info-label">Venue</div>
+                    <div class="info-value">{% if match.is_home_match %}Home{% else %}Away{% endif %}</div>
+                </div>
+            </div>
+
+            {% if match.match_report %}
+            <div class="match-report">
+                <h3>{% if match.status == 'completed' %}Match Report{% else %}Match Preview{% endif %}</h3>
+                <div class="report-content">{{ match.match_report|linebreaks }}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if related_news %}
+        <div class="related-section">
+            <h3>Related News</h3>
+            <div class="news-grid">
+                {% for article in related_news %}
+                <article class="news-card">
+                    {% if article.featured_image %}
+                    <div class="news-image" style="background-image: url('{{ article.featured_image.url }}');"></div>
+                    {% else %}
+                    <div class="news-image news-image-placeholder"></div>
+                    {% endif %}
+                    <div class="news-content">
+                        <time class="news-date">{{ article.published_date|date:"F d, Y" }}</time>
+                        <h4 class="news-title">
+                            <a href="{% url 'news_detail' article.slug %}">{{ article.title }}</a>
+                        </h4>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if photos %}
+        <div class="related-section">
+            <h3>Match Photos</h3>
+            <div class="photos-grid">
+                {% for photo in photos %}
+                <div class="photo-item">
+                    <img src="{{ photo.image.url }}" alt="{{ photo.title }}">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

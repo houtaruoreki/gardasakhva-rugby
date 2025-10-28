@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Sponsors - გარდასახვა Rugby Club{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Our Sponsors</h1>
+        <p>Thank you to our partners who support Georgian rugby</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if platinum %}
+        <div class="sponsor-tier">
+            <h2>Platinum Sponsors</h2>
+            <div class="sponsors-grid tier-platinum">
+                {% for sponsor in platinum %}
+                <div class="sponsor-card">
+                    {% if sponsor.website %}
+                    <a href="{{ sponsor.website }}" target="_blank" rel="noopener">
+                        <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}">
+                    </a>
+                    {% else %}
+                    <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}">
+                    {% endif %}
+                    <h3>{{ sponsor.name }}</h3>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if gold %}
+        <div class="sponsor-tier">
+            <h2>Gold Sponsors</h2>
+            <div class="sponsors-grid tier-gold">
+                {% for sponsor in gold %}
+                <div class="sponsor-card">
+                    {% if sponsor.website %}
+                    <a href="{{ sponsor.website }}" target="_blank" rel="noopener">
+                        <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}">
+                    </a>
+                    {% else %}
+                    <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}">
+                    {% endif %}
+                    <h3>{{ sponsor.name }}</h3>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if silver %}
+        <div class="sponsor-tier">
+            <h2>Silver Sponsors</h2>
+            <div class="sponsors-grid tier-silver">
+                {% for sponsor in silver %}
+                <div class="sponsor-card">
+                    {% if sponsor.website %}
+                    <a href="{{ sponsor.website }}" target="_blank" rel="noopener">
+                        <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}">
+                    </a>
+                    {% else %}
+                    <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}">
+                    {% endif %}
+                    <h3>{{ sponsor.name }}</h3>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if bronze %}
+        <div class="sponsor-tier">
+            <h2>Bronze Sponsors</h2>
+            <div class="sponsors-grid tier-bronze">
+                {% for sponsor in bronze %}
+                <div class="sponsor-card">
+                    {% if sponsor.website %}
+                    <a href="{{ sponsor.website }}" target="_blank" rel="noopener">
+                        <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}">
+                    </a>
+                    {% else %}
+                    <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}">
+                    {% endif %}
+                    <h3>{{ sponsor.name }}</h3>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if not platinum and not gold and not silver and not bronze %}
+        <p class="text-center text-muted">No sponsors listed yet.</p>
+        {% endif %}
+
+        <!-- CTA for becoming a sponsor -->
+        <div class="sponsor-cta">
+            <h3>Become a Sponsor</h3>
+            <p>Join us in supporting traditional Georgian rugby and growing the sport</p>
+            <a href="{% url 'contact' %}" class="btn btn-primary">Get in Touch</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

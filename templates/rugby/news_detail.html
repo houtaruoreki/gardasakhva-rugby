@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ article.title }} - News{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <a href="{% url 'news_list' %}" class="back-link">← Back to News</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <article class="article-detail">
+            <header class="article-header">
+                <time class="article-date">{{ article.published_date|date:"F d, Y" }}</time>
+                <h1>{{ article.title }}</h1>
+            </header>
+
+            {% if article.featured_image %}
+            <div class="article-featured-image">
+                <img src="{{ article.featured_image.url }}" alt="{{ article.title }}">
+            </div>
+            {% endif %}
+
+            <div class="article-content">
+                {{ article.content|linebreaks }}
+            </div>
+
+            {% if article.related_match %}
+            <div class="article-related-match">
+                <h3>Related Match</h3>
+                <a href="{% url 'match_detail' article.related_match.id %}" class="match-link">
+                    {{ article.related_match }}
+                </a>
+            </div>
+            {% endif %}
+        </article>
+
+        {% if related_news %}
+        <div class="related-section">
+            <h3>Related News</h3>
+            <div class="news-grid">
+                {% for related in related_news %}
+                <article class="news-card">
+                    {% if related.featured_image %}
+                    <div class="news-image" style="background-image: url('{{ related.featured_image.url }}');"></div>
+                    {% else %}
+                    <div class="news-image news-image-placeholder"></div>
+                    {% endif %}
+                    <div class="news-content">
+                        <time class="news-date">{{ related.published_date|date:"F d, Y" }}</time>
+                        <h4 class="news-title">
+                            <a href="{% url 'news_detail' related.slug %}">{{ related.title }}</a>
+                        </h4>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Photo Gallery - გარდასახვა Rugby Club{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Photo Gallery</h1>
+        <p>Capturing moments from matches, training, and team events</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Category Filters -->
+        <div class="gallery-filters">
+            <a href="?category=all" class="filter-btn {% if category_filter == 'all' %}active{% endif %}">All</a>
+            <a href="?category=match" class="filter-btn {% if category_filter == 'match' %}active{% endif %}">Matches</a>
+            <a href="?category=training" class="filter-btn {% if category_filter == 'training' %}active{% endif %}">Training</a>
+            <a href="?category=team" class="filter-btn {% if category_filter == 'team' %}active{% endif %}">Team Events</a>
+            <a href="?category=youth" class="filter-btn {% if category_filter == 'youth' %}active{% endif %}">Youth Team</a>
+            <a href="?category=other" class="filter-btn {% if category_filter == 'other' %}active{% endif %}">Other</a>
+        </div>
+
+        {% if images %}
+        <div class="gallery-grid">
+            {% for image in images %}
+            <div class="gallery-item">
+                <img src="{{ image.image.url }}" alt="{{ image.title }}" class="gallery-image">
+                <div class="gallery-overlay">
+                    <h4>{{ image.title }}</h4>
+                    {% if image.description %}
+                    <p>{{ image.description|truncatewords:15 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-muted">No photos available in this category.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
