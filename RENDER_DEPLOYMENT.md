@@ -2,6 +2,10 @@
 
 Quick guide to deploy your Georgian Rugby website to Render.
 
+## 🎉 Good News: No Shell Access Required!
+
+This project now automatically creates an admin user during deployment, so you don't need paid shell access on Render! The default credentials are `admin`/`admin123` (customizable via environment variables).
+
 ## Fix CSRF Error
 
 If you're getting "CSRF verification failed" error, follow these steps:
@@ -81,16 +85,23 @@ Render provides a free PostgreSQL database. To use it:
    DEBUG=False
    ALLOWED_HOSTS=gardasakhva-rugby.onrender.com
    CSRF_TRUSTED_ORIGINS=https://gardasakhva-rugby.onrender.com
+
+   # Optional: Custom admin credentials (defaults: admin/admin123)
+   DJANGO_SUPERUSER_USERNAME=admin
+   DJANGO_SUPERUSER_EMAIL=admin@gardasakhva.ge
+   DJANGO_SUPERUSER_PASSWORD=your-secure-password-here
    ```
 
 4. **Deploy**
    - Click "Create Web Service"
    - Wait for deployment to complete
+   - Admin user will be created automatically during deployment!
 
-5. **Create Superuser**
-   - Go to "Shell" tab in Render dashboard
-   - Run: `python manage.py createsuperuser`
-   - Follow prompts to create admin user
+5. **Login to Admin** (No Shell Access Needed!)
+   - Default credentials: `admin` / `admin123`
+   - Or use your custom credentials if you set environment variables
+   - Visit: `https://your-app-name.onrender.com/admin`
+   - **Important:** Change the password after first login!
 
 ## After Deployment
 
